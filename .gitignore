@@ -1,0 +1,20 @@
+# Local environment files at any directory depth
+.env
+.env.*
+.envrc
+
+# Local credentials and secrets
+credentials.json
+credentials.*.json
+service-account*.json
+secrets.json
+secrets/
+.secrets/
+
+# Private keys and certificate bundles
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
