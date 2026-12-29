@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Story Writer | Amanda Bast</title>
+<meta name="description" content="How Amanda Bast designed a workspace agent to help caregivers and educators create personalized, autism-affirming stories and illustrated PDF books.">
+<style>
+:root{color-scheme:dark;--base:#131019;--panel:#1d1625;--ink:#fcf3fa;--soft:#d7c9d9;--accent:#f3a6cd;--line:#59445b;--serif:Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:1.05rem/1.65 system-ui,sans-serif}
+header,main,footer{width:min(1080px,100% - 2.5rem);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.4rem 0}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line)}
+a{color:var(--accent);text-underline-offset:.25em}
+a:hover{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.brand{color:var(--ink);font:1.4rem var(--serif);text-decoration:none}
+h1,h2,h3{font:400 2rem/1.1 var(--serif);margin:0}
+h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.055em}
+h1 em{color:var(--accent)}
+h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.035em}
+h3{font-size:1.5rem}
+p{color:var(--soft)}
+.label{font-size:.83rem;letter-spacing:.1em;font-weight:650;text-transform:uppercase;color:var(--accent);margin:0 0 1rem}
+.intro,section{padding:clamp(2.5rem,6vw,5rem) 0}
+.intro p:not(.label){max-width:47rem;font-size:1.25rem}
+.button{display:inline-block;background:var(--accent);color:var(--base);text-decoration:none;font-weight:650;padding:.65rem 1rem;margin-top:.5rem}
+.button:hover{color:var(--base);background:var(--ink)}
+section{border-top:1px solid var(--line)}
+.example,.steps{display:grid;gap:2rem;align-items:start}
+.example{grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+aside{padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--line);background:var(--panel)}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;gap:1rem;align-items:baseline;font:1.35rem/1.4 var(--serif);padding:.8rem 0}
+li+li{border-top:1px solid var(--line)}
+li span{font: .85rem system-ui;color:var(--accent)}
+.steps{grid-template-columns:repeat(3,1fr);margin-top:2rem}
+.steps p{margin-bottom:0}
+@media(max-width:760px){.example,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">Amanda Bast</a><a href="./#work">← Selected work</a></header>
+<main>
+<div class="intro">
+<p class="label">Personal project · Workspace agent</p>
+<h1>Social Story <em>Writer</em></h1>
+<p>I built Social Story Writer to help caregivers and educators explain an experience from a child’s point of view. The agent drafts short, autism-affirming stories for neurodivergent children and can turn an approved story into an illustrated PDF book.</p>
+<a class="button" href="https://github.com/amandabast/social_story_writer">View project on GitHub ↗</a>
+</div>
+<section class="example" aria-labelledby="why">
+<div>
+<p class="label">A design decision</p>
+<h2 id="why">Why one word matters</h2>
+<p>Imagine a five-year-old getting ready for a school assembly. There might be hundreds of people clapping. What might that sound like? What can the child do if it gets too loud?</p>
+<p>In this example, the child uses a communication device with a button labeled “break.” A model might rewrite that as “I need some quiet time.” It sounds perfectly reasonable, but the child won’t find those words on the button.</p>
+<p>That’s why I wrote instructions to preserve the child’s exact communication vocabulary through every revision. I also ask the agent to include only the supports a caregiver or educator has confirmed are available.</p>
+</div>
+<aside aria-label="Example six-page story">
+<p class="label">Sample story · Our school assembly</p>
+<ol>
+<li><span>01</span>My class is going to an assembly.</li>
+<li><span>02</span>I might hear people clap.</li>
+<li><span>03</span>The clapping might sound loud to me.</li>
+<li><span>04</span>I can wear my ear defenders.</li>
+<li><span>05</span>I can press “break” on my device.</li>
+<li><span>06</span>I can go to a quiet hallway with a grown-up.</li>
+</ol>
+</aside>
+</section>
+<section aria-labelledby="process">
+<p class="label">Agent design</p>
+<h2 id="process">From a conversation to a book</h2>
+<div class="steps">
+<div><h3>1. Draft the story</h3><p>Start with a situation or an existing story. The agent uses what the adult shares about the child, describes what might happen, and leaves room for the child’s own feelings.</p></div>
+<div><h3>2. Adapt it together</h3><p>A caregiver can ask for shorter sentences or one idea per page. The agent should carry forward the child’s vocabulary, choices, and sensory supports without making the adult repeat them.</p></div>
+<div><h3>3. Approve and illustrate</h3><p>Once the adult approves the text, the agent can illustrate the book. I ask it to preserve the wording, keep the characters and setting consistent, and inspect the finished PDF.</p></div>
+</div>
+</section>
+<section aria-labelledby="test">
+<h2 id="test">How I test the agent</h2>
+<p style="max-width:46rem">I use the assembly story as a three-step test. I ask for six pages, then one short sentence per page, then illustrations and a separate cover. I check whether “break” survives the edits, whether every support is still there, and whether the agent waits for approval. The final book should have seven pages, including the cover.</p>
+<a href="https://github.com/amandabast/social_story_writer/blob/main/AGENT_INSTRUCTIONS.md">Read the agent instructions on GitHub ↗</a>
+</section>
+</main>
+<footer><a href="./#work">← Back to selected work</a><a href="./#architecture">How I think about AI architecture →</a></footer>
+</body>
+</html>
