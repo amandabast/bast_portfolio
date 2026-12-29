@@ -15,6 +15,20 @@
 
 .footer-links{display:flex;flex-wrap:wrap;gap:1rem}
 @media(max-width:480px){.projects article{padding:1.15rem}.nav nav{flex-wrap:wrap}}
+.nav nav{flex-wrap:wrap}
+#work{padding-bottom:0}
+.projects article{overflow-wrap:break-word}
+.architecture{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(2rem,5vw,4rem);border-top:1px solid var(--line);margin-top:clamp(3rem,7vw,6rem)}
+.architecture .lede{color:var(--accent);font:italic clamp(1.35rem,2.2vw,1.75rem)/1.35 var(--serif)}
+.architecture details{border-bottom:1px solid var(--line)}
+.architecture summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none;font:1.4rem/1.25 var(--serif);padding:1rem 0}
+.architecture summary::-webkit-details-marker{display:none}
+.architecture summary::after{content:"+";color:var(--accent)}
+.architecture details[open] summary::after{content:"−"}
+.architecture summary:hover,.architecture a{color:var(--accent)}
+.architecture details p{margin:0 0 1.1rem;color:var(--soft)}
+@media(max-width:850px){.architecture,.projects{grid-template-columns:1fr}.nav{flex-wrap:wrap}.architecture{gap:.75rem}}
+@media print{#architecture{display:none}}
 </style>
 <style>
 .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:2rem}
@@ -34,15 +48,15 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell nav">
 <a class="brand" href="#main">Amanda Bast</a>
-<nav aria-label="Main"><a href="#work">Selected work</a><a href="#resume">Resume</a><a href="#about">About</a></nav>
+<nav aria-label="Main"><a href="#work">Selected work</a><a href="#architecture">Architecture</a><a href="#resume">Resume</a><a href="#about">About</a></nav>
 </header>
 <main id="main">
 <section class="hero shell" aria-labelledby="intro">
 <div class="intro">
 <p class="label">Applied AI architect · College Station, Texas</p>
 <h1 id="intro">Amanda <em>Bast</em></h1>
-<p class="lede">I help enterprise teams put AI to work in the workflows they rely on every day.</p>
-<p class="summary">At Atlassian, I lead enterprise AI adoption engagements from discovery and success criteria through launch and enablement. I bring more than a decade of experience in solution architecture, enterprise integration, and hands-on implementation.</p>
+<p class="lede">I design and build AI systems with enterprise teams, then help them put those systems to work.</p>
+<p class="summary">At Atlassian, I work with customers to figure out where AI can make a difference, build and test solutions, and measure what changes after launch. I also design the approach other architects use to do that work globally.</p>
 <div class="actions"><a class="button" href="#resume">View resume</a><a class="outline" href="https://www.linkedin.com/in/rankinab/">Connect on LinkedIn</a><a class="outline" href="https://github.com/amandabast">View GitHub profile</a></div>
 </div>
 <img class="hero-headshot" src="./amanda-bast-headshot.jpg" alt="Amanda Bast" width="927" height="1200">
@@ -57,33 +71,99 @@
 <h2 id="work-title">Selected work</h2>
 <div class="projects">
 <!-- Add repository and recording links to a project when public URLs are available. -->
-<article><p class="label">Customer delivery</p><h3>Scaling AI adoption</h3><p>I work with customers through use case discovery, prioritization, architecture, designing and building a Proof of Concept, iteration, testing, and deployment. Guiding customers to anchor on business value, and driving adoption through enablement and training. One Fortune 500 customer grew AI consumption sevenfold in four months with business value to deliver on sprint commitments, reduce risk in sprint carryover, and reduce overall delivery velocity.</p></article>
 <article>
-<p class="label">Agent design</p>
-<h3>Building for real workflows</h3>
-<p>My AI-powered workflow projects have spanned across SDLC, ITSM, Strategy, and Product Development. Use cases include backlog cleanup, sprint risk analysis, release scope & dependency experts, work-to-goal strategic alignment,  readiness checks, triage, and change-request review.</p>
+<p class="label">Enterprise AI adoption</p>
+<h3>Turning AI investment into business value</h3>
+<p>I start by asking customers what they want to change about the way they work. For one Fortune 500 customer, the goal was to spot delivery risks early enough to keep sprint commitments on track.</p>
+<p>I led the adoption effort across a 150,000-seat organization. AI consumption grew sevenfold in four months.</p>
 </article>
-<article><p class="label">Delivery design</p><h3>Making engagements repeatable</h3><p>I lead the design of an AI adoption engagement model, including intake, delivery packages, and enablement that helps teams scope and run customer work consistently.</p></article>
+<article>
+<p class="label">Applied AI architecture</p>
+<h3>Designing AI around real decisions</h3>
+<p>Can we still ship on time? What should a technician try next? I design workflows around the decisions people make every day.</p>
+<p>I build the integrations that bring evidence together, define the rules the system has to follow, and give the agent the context it needs to make a recommendation.</p>
+</article>
+<article>
+<p class="label">AI strategy &amp; scale</p>
+<h3>Scaling how we deliver AI at Atlassian</h3>
+<p>I led the redesign of our global AI adoption program around 36 use cases across four markets.</p>
+<p>I designed the intake process, delivery packages, and technical training so other architects could scope an engagement, build a proof of concept, and agree with customers on how to measure success.</p>
+</article>
+</div>
+</section>
+<section class="shell section architecture" id="architecture" aria-labelledby="architecture-title">
+<div>
+<p class="label">My approach</p>
+<h2 id="architecture-title">How I think about AI architecture</h2>
+<p class="lede">“What needs judgment, and what steps are just collecting inputs and context?”</p>
+<p class="summary">That’s usually the first question I ask when I take apart a workflow. Here’s how I work through the decisions that follow.</p>
+</div>
+<div>
+<details open>
+<summary>Where do rules end and where does AI judgment begin?</summary>
+<p>Whether a ticket was added after a release started is a question code can answer. In my <a href="https://github.com/amandabast/release_dependency">Release Risk &amp; Dependency Analyst</a>, code reconstructs Jira history and applies 16 rules. Where I’d bring in an agent is to explain which changes warrant a conversation with another team and why.</p>
+</details>
+<details open>
+<summary>What context does the model need?</summary>
+<p>Two customers can run the same connector version and have very different failures. In my <a href="https://github.com/amandabast/support_assistant">Support Assistant</a> prototype, code narrows the search by product and version. The agent compares the error log and steps already tried with relevant articles and resolved tickets before suggesting what to do next.</p>
+</details>
+<details>
+<summary>When does a workflow need another agent?</summary>
+<p>I use tools for predictable tasks like querying Jira. I consider a separate agent when a task needs its own instructions, context, or permissions. Before splitting the work, I define what evidence each agent has to return and how the next step will handle missing information.</p>
+</details>
+<details>
+<summary>Which model fits the task?</summary>
+<p>I test models against the same examples. Classifying a request and weighing conflicting troubleshooting advice call for different skills. I compare accuracy, response time, and cost per task to decide where a more capable model earns its place.</p>
+</details>
+<details>
+<summary>How will I know when it’s wrong?</summary>
+<p>I test the cases that could fool the system. What if the closest match is for the wrong version? What if the technician already tried the suggested fix? I check whether the agent cites the right evidence, flags gaps, and knows when to ask for more information.</p>
+</details>
+<details>
+<summary>Whose permissions does the agent use?</summary>
+<p>I map what the agent can read, what it can change, and when a person needs to approve an action. My support prototype leaves the technician in control. It recommends a next step and never edits a ticket or sends a customer reply.</p>
+</details>
+<details>
+<summary>Did the workflow actually improve?</summary>
+<p>I agree on a baseline with the customer before a pilot. For support triage, I’d track how quickly technicians find a useful next step alongside reopened tickets. A faster answer loses its value if the customer has to come back with the same problem.</p>
+</details>
 </div>
 </section>
 <section class="resume-band" id="resume" aria-labelledby="resume-title">
 <div class="shell section resume">
-<div><p class="label">Career experience</p><h2 id="resume-title">Resume</h2><p class="summary">Enterprise AI adoption, technical consulting, and team leadership.</p><div class="actions print-hide"><a class="button" href="./amanda-bast-resume.pdf">View PDF</a><a class="outline" href="./amanda-bast-resume.pdf" download>Download PDF</a></div></div>
+<div><p class="label">Career experience</p><h2 id="resume-title">Resume</h2><p class="summary">I’m an applied AI and solution architect with more than a decade of experience designing, building, and integrating enterprise systems. Today, I help organizations decide where AI belongs, how to build it into their workflows, and how to measure whether it’s helping.</p><div class="actions print-hide"><a class="button" href="./amanda-bast-resume.pdf">View PDF</a><a class="outline" href="./amanda-bast-resume.pdf" download>Download PDF</a></div></div>
 <div class="roles">
   <article>
     <p class="label">Atlassian · Nov 2025–Present</p>
     <h3>Senior Customer Success Architect (AI)</h3>
-    <p>Led nine enterprise AI adoption engagements in 2026. Redesigned the global engagement model around 36 use cases across ITSM, software development, business teams, and strategic portfolio management. Worked with Product on identity and governance for autonomous agents.</p>
+    <p>I lead enterprise AI initiatives from discovery and technical design through launch and adoption.</p>
+    <ul>
+      <li>Led nine enterprise engagements in 2026. AI consumption increased by an average of 175% across engagements in the first half of the year.</li>
+      <li>Led adoption for a 150,000-seat Fortune 500 customer where AI consumption grew 7× in four months.</li>
+      <li>Redesigned our global engagement model around 36 use cases spanning IT service management, software development, business teams, and strategic portfolio management.</li>
+      <li>Partnered with Product leadership to bring customer requirements for autonomous agent identity and governance into the product roadmap.</li>
+      <li>Worked with software partners to extend Rovo into new workflows and wrote a playbook for future partnerships.</li>
+    </ul>
   </article>
   <article>
     <p class="label">Atlassian · Jan 2023–Nov 2025</p>
     <h3>Senior Partner Solutions Architect</h3>
-    <p>Influenced $6.9M in bookings and 27,000+ Jira Service Management seats in H2 2024. Designed a CMDB for more than 5 million records from 15+ data sources for a Fortune 500 prospect.</p>
+    <p>I worked with partners to design and validate enterprise service management solutions and develop AI offerings.</p>
+    <ul>
+      <li>Influenced $6.9M in bookings and 27,000+ Jira Service Management seats in H2 2024, with a 72% win rate.</li>
+      <li>Drove 121% year-over-year growth in H1 2025 through partner training, architecture reviews, and technical pre-sales.</li>
+      <li>Designed a configuration management database (CMDB) for a Fortune 500 prospect to support 5M+ records from 15+ sources, selecting an integration approach for each source.</li>
+    </ul>
   </article>
   <article>
     <p class="label">T4S Partners · Jul 2018–Dec 2022</p>
     <h3>Principal Consultant</h3>
-    <p>Led a year-long ITSM engagement valued at $500K+ and built enterprise integrations using REST APIs, identity providers, and SQL.</p>
+    <p>I led a team of implementation consultants and stayed hands-on from discovery through launch.</p>
+    <ul>
+      <li>Led a year-long IT service management engagement worth over $500K, running discovery workshops, designing the architecture, and scoping the implementation.</li>
+      <li>Built REST API integrations connecting Cherwell to external tools and a custom mobile app. Wrote SQL views to prepare data for integrations.</li>
+      <li>Integrated identity providers for authentication and role-based access control.</li>
+    </ul>
   </article>
   <article>
     <p class="label">Spark Synergy · Jul 2017–Jul 2018</p>
