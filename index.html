@@ -83,7 +83,7 @@
 <article>
 <p class="label">Applied AI architecture</p>
 <h3>Designing AI around real decisions</h3>
-<p>Can we still ship on time? What should a technician try next? I design workflows around the decisions people make every day.</p>
+<p>Can we still ship on time? Which teams need to coordinate before a release? I design workflows around the decisions people make every day.</p>
 <p>I build the integrations that bring evidence together, define the rules the system has to follow, and give the agent the context it needs to make a recommendation.</p>
 </article>
 <article>
@@ -116,7 +116,7 @@
 </details>
 <details open>
 <summary>What context does the model need?</summary>
-<p>Two customers can run the same connector version and have very different failures. In my <a href="https://github.com/amandabast/support_assistant">Support Assistant</a> prototype, code narrows the search by product and version. The agent compares the error log and steps already tried with relevant articles and resolved tickets before suggesting what to do next.</p>
+<p>For <a href="./social-story-writer.html">Social Story Writer</a>, I want to know how the child communicates and which supports are available. If a child uses a button labeled “break,” that exact word matters more than a polished paraphrase.</p>
 </details>
 <details>
 <summary>When does a workflow need another agent?</summary>
@@ -124,19 +124,19 @@
 </details>
 <details>
 <summary>Which model fits the task?</summary>
-<p>I test models against the same examples. Classifying a request and weighing conflicting troubleshooting advice call for different skills. I compare accuracy, response time, and cost per task to decide where a more capable model earns its place.</p>
+<p>I test models against the same examples. Summarizing a scope change and reasoning through dependencies across teams call for different skills. I compare accuracy, response time, and cost per task to decide where a more capable model earns its place.</p>
 </details>
 <details>
 <summary>How will I know when it’s wrong?</summary>
-<p>I test the cases that could fool the system. What if the closest match is for the wrong version? What if the technician already tried the suggested fix? I check whether the agent cites the right evidence, flags gaps, and knows when to ask for more information.</p>
+<p>I test the cases that could fool the system. What if two teams touch the same application but their changes are unrelated? What if a linked issue is missing? I check whether the agent cites the right evidence, flags gaps, and knows when to ask for more information.</p>
 </details>
 <details>
 <summary>Whose permissions does the agent use?</summary>
-<p>I map what the agent can read, what it can change, and when a person needs to approve an action. My support prototype leaves the technician in control. It recommends a next step and never edits a ticket or sends a customer reply.</p>
+<p>I map what the agent can read, what it can change, and when a person needs to approve an action. My release analyst has a read-only workflow. It flags risks and leaves decisions about changes to the release with the team.</p>
 </details>
 <details>
 <summary>Did the workflow actually improve?</summary>
-<p>I agree on a baseline with the customer before a pilot. For support triage, I’d track how quickly technicians find a useful next step alongside reopened tickets. A faster answer loses its value if the customer has to come back with the same problem.</p>
+<p>I agree on a baseline with the customer before a pilot. For release planning, I’d track how early teams spot blockers and how often those blockers delay delivery. That tells us whether earlier warnings give teams enough time to act.</p>
 </details>
 </div>
 </section>
