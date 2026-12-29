@@ -29,6 +29,9 @@
 .architecture details p{margin:0 0 1.1rem;color:var(--soft)}
 @media(max-width:850px){.architecture,.projects{grid-template-columns:1fr}.nav{flex-wrap:wrap}.architecture{gap:.75rem}}
 @media print{#architecture{display:none}}
+.projects .story-card{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;background:var(--panel)}
+.story-card div{flex:1 1 30rem;max-width:45rem}
+.story-card h3{font-size:2rem}
 </style>
 <style>
 .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:2rem}
@@ -88,6 +91,14 @@
 <h3>Scaling enterprise AI adoption</h3>
 <p>I led the redesign of a global AI adoption program around 36 use cases across four markets.</p>
 <p>I designed the intake process, delivery packages, and technical training so other architects could scope an engagement, build a proof of concept, and agree with customers on how to measure success.</p>
+</article>
+<article class="story-card">
+<div>
+<p class="label">Personal project · AI agent</p>
+<h3>Social Story Writer</h3>
+<p>How do you explain a loud school assembly to a child who uses a communication device? I built an agent that helps caregivers and educators write and illustrate stories using the child’s own words, sensory needs, and available supports.</p>
+</div>
+<a class="outline" href="./social-story-writer.html" aria-label="Explore the Social Story Writer project">Explore the project →</a>
 </article>
 </div>
 </section>
