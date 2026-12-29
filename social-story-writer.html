@@ -38,7 +38,12 @@ li+li{border-top:1px solid var(--line)}
 li span{font: .85rem system-ui;color:var(--accent)}
 .steps{grid-template-columns:repeat(3,1fr);margin-top:2rem}
 .steps p{margin-bottom:0}
-@media(max-width:760px){.example,.steps{grid-template-columns:1fr}}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:1.6rem}
+.books article{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.25rem,3vw,2rem);background:var(--panel);border:1px solid var(--line)}
+.books h3{font-size:clamp(1.6rem,3vw,2rem)}
+.books p{margin:1rem 0 1.5rem}
+.books .button{margin-top:auto}
+@media(max-width:760px){.books,.example,.steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -50,6 +55,21 @@ li span{font: .85rem system-ui;color:var(--accent)}
 <p>I built Social Story Writer to help caregivers and educators explain an experience from a child’s point of view. The agent drafts short, autism-affirming stories for neurodivergent children and can turn an approved story into an illustrated PDF book.</p>
 <a class="button" href="https://github.com/amandabast/social_story_writer">View project on GitHub ↗</a>
 </div>
+<section id="stories" aria-labelledby="stories-title">
+<h2 id="stories-title">Example stories</h2>
+<div class="books">
+<article>
+<h3>My Jacket Story</h3>
+<p>A child explores how a jacket feels, how to show a grown-up what’s uncomfortable, and how to choose a warm layer together.</p>
+<a class="button" href="https://github.com/amandabast/social_story_writer/blob/main/examples/My_Jacket_Story.pdf" aria-label="View PDF of My Jacket Story on GitHub">View PDF ↗</a>
+</article>
+<article>
+<h3>My First Plane Ride</h3>
+<p>From a busy airport to landing, a child learns what they might see, hear, and feel on their first flight and how to ask for help.</p>
+<a class="button" href="https://github.com/amandabast/social_story_writer/blob/main/examples/my_first_plane_ride.pdf" aria-label="View PDF of My First Plane Ride on GitHub">View PDF ↗</a>
+</article>
+</div>
+</section>
 <section class="example" aria-labelledby="why">
 <div>
 <p class="label">A design decision</p>
