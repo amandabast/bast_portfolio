@@ -112,7 +112,8 @@
 <div>
 <details open>
 <summary>Where do rules end and where does AI judgment begin?</summary>
-<p>Whether a ticket was added after a release started is a question code can answer. In my <a href="https://github.com/amandabast/release_dependency">Release Risk &amp; Dependency Analyst</a>, code reconstructs Jira history and applies 16 rules. Where I’d bring in an agent is to explain which changes warrant a conversation with another team and why.</p>
+<p><strong>Release Risk &amp; Dependency Analyst</strong> <em>(work in progress)</em></p>
+<p>I’m building a prototype that uses Jira history to check whether a ticket was added after a release started. Code can answer that question. Where I’d bring in an agent is to explain which changes are worth discussing with another team and why.</p>
 </details>
 <details open>
 <summary>What context does the model need?</summary>
@@ -132,7 +133,7 @@
 </details>
 <details>
 <summary>Whose permissions does the agent use?</summary>
-<p>I map what the agent can read, what it can change, and when a person needs to approve an action. My release analyst has a read-only workflow. It flags risks and leaves decisions about changes to the release with the team.</p>
+<p>I map what the agent can read, what it can change, and when a person needs to approve an action. I’m designing the release analyst to read Jira data and flag risks while leaving any changes to the release up to the team.</p>
 </details>
 <details>
 <summary>Did the workflow actually improve?</summary>
