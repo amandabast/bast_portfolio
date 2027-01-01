@@ -125,37 +125,36 @@
 <p class="label">My approach</p>
 <h2 id="architecture-title">How I think about AI architecture</h2>
 <p class="lede">“What needs judgment, and what steps are just collecting inputs and context?”</p>
-<p class="summary">That’s usually the first question I ask when I take apart a workflow. Here’s how I work through the decisions that follow.</p>
+<p class="summary">That's usually the first question I ask when I take apart a workflow. Here's how I work through the decisions that follow.</p>
 </div>
 <div>
 <details open>
 <summary>Where do rules end and where does AI judgment begin?</summary>
-<p><strong>Release Risk &amp; Dependency Analyst</strong> <em>(work in progress)</em></p>
-<p>I’m building a prototype that uses Jira history to check whether a ticket was added after a release started. Code can answer that question. Where I’d bring in an agent is to explain which changes are worth discussing with another team and why.</p>
+<p>I start by taking apart the workflow and distinguishing between steps that require judgment and those that are collecting inputs, applying known business logic, or moving information from one place to another. Just because AI can perform a step doesn't mean it needs to. If I already know the rules, I'd rather control how those rules are executed and use AI where there is value in its ability to interpret information and make decisions.</p>
 </details>
 <details open>
 <summary>What context does the model need?</summary>
-<p>For <a href="./social-story-writer.html">Social Story Writer</a>, I want to know how the child communicates and which supports are available. If a child uses a button labeled “break,” that exact word matters more than a polished paraphrase.</p>
+<p>I think about what information I would need if I were the person responsible for making that decision. Where does that information live? What makes it relevant? Can I narrow it down before the model ever sees it? I want to be intentional about what I'm putting into context, how I'm retrieving it, and what I'm asking the model to do with it. Sometimes improving the quality of the output has less to do with the model and more to do with how I've architected the inputs.</p>
 </details>
 <details>
 <summary>When does a workflow need another agent?</summary>
-<p>I consider a subagent when a task needs its own instructions, context, or permissions. For the solution design agent, I started with what an architect would need to review. I defined a common output format so the architect could trace a recommended integration back to a business problem and the metric the customer cared about.</p>
+<p>I think about subagents in much the same way I think about decomposing a workflow. Does this step have a distinct objective, require its own context, or need to exercise independent judgment? Could it be performed in parallel with another activity? I also consider whether a subagent could be a practical alternative to writing custom code, particularly when designing for customers with different technical capabilities. I don't start with a multi-agent architecture and try to fit the workflow into it.</p>
 </details>
 <details>
 <summary>Which model fits the task?</summary>
-<p>I test models against the same examples. Summarizing a scope change and reasoning through dependencies across teams call for different skills. I compare accuracy, response time, and cost per task to decide where a more capable model earns its place.</p>
+<p>I don't think about model selection exclusively at the solution level. I think about it at the task level. Not every step requires the same depth of reasoning, and I don't necessarily need the most capable model to accomplish every task. I want to understand where a more capable model actually makes a meaningful difference in the quality of the outcome and balance that against cost and latency.</p>
 </details>
 <details>
-<summary>How will I know when it’s wrong?</summary>
-<p>I test the cases that could fool the system. What if two teams touch the same application but their changes are unrelated? What if a linked issue is missing? I check whether the agent cites the right evidence, flags gaps, and knows when to ask for more information.</p>
+<summary>How will I know when it's wrong?</summary>
+<p>I start by defining what I expect the workflow to produce and what could prevent it from producing that outcome. What happens if information is missing? What if two sources conflict? What if there isn't enough evidence to make a recommendation? I want to evaluate the individual components of the workflow so that when something goes wrong, I can distinguish between a problem with the data, the retrieval logic, the instructions, or the model's reasoning.</p>
 </details>
 <details>
-<summary>Whose permissions does the agent use?</summary>
-<p>I map what the agent can read, what it can change, and when a person needs to approve an action. I’m designing the release analyst to read Jira data and flag risks while leaving any changes to the release up to the team.</p>
+<summary>How much autonomy should the workflow have?</summary>
+<p>I think about where and how AI is embedded in the workflow. Is someone interacting with it through a chatbot, or is it executing as part of an automation? What role does the user play in the execution of the work, and where does a human need to remain in the loop? I also consider how autonomous we ultimately want the workflow to become, not just how it operates today. Those decisions inform whose identity the agent operates under, what it needs access to, and what authority it should have to act independently.</p>
 </details>
 <details>
 <summary>Did the workflow actually improve?</summary>
-<p>I agree on a baseline with the customer before a pilot. For release planning, I’d track how early teams spot blockers and how often those blockers delay delivery. That tells us whether earlier warnings give teams enough time to act.</p>
+<p>I want to understand what we're trying to improve before we introduce AI into the workflow. Saving someone time is valuable, but it's not always the most meaningful outcome. Did we improve the quality of a decision? Did we reduce rework? Did we improve the customer's experience? I want to establish what success looks like, measure the existing process, and use that baseline to determine whether the solution actually delivered value.</p>
 </details>
 </div>
 </section>
