@@ -37,10 +37,14 @@
 @media(max-width:720px){.metrics{grid-template-columns:1fr;gap:1rem}.metrics div,.metrics div:first-child{display:grid;grid-template-columns:8rem 1fr;align-items:center;border:0;padding:0;gap:.5rem}.metrics dd{margin:0;max-width:none}}
 @media(max-width:360px){.metrics div,.metrics div:first-child{grid-template-columns:1fr;gap:0}}
 .webinars{margin-top:1.75rem}
-.webinars h2{font-family:inherit;line-height:1.4}
-.webinars a{display:flex;align-items:center;gap:.8rem;border-top:1px solid var(--line);padding:.8rem 0;font-weight:550;line-height:1.4;text-decoration:none}
-.webinars a::before{content:"";flex:none;width:1.75rem;height:1.75rem;background:var(--accent);border-radius:50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23271423' d='M11 8v12l9-6z'/%3E%3C/svg%3E")}
-.webinars a:hover{text-decoration:underline}
+.webinars h2{font-size:2rem;letter-spacing:-.025em}
+.webinars .series-intro{margin:.6rem 0 1rem;color:var(--soft);line-height:1.5}
+.webinars .series-link{font-size:.94rem;color:var(--accent)}
+.webinars .recording strong{font-weight:600}
+.webinars .recording small{display:block;color:var(--soft);font-size:.9rem;font-weight:400;margin-top:.2rem}
+.webinars .recording{display:flex;align-items:center;gap:.8rem;border-top:1px solid var(--line);padding:.8rem 0;font-weight:550;line-height:1.4;text-decoration:none}
+.webinars .recording::before{content:"";flex:none;width:1.75rem;height:1.75rem;background:var(--accent);border-radius:50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%23271423' d='M11 8v12l9-6z'/%3E%3C/svg%3E")}
+.webinars .recording:hover{text-decoration:underline}
 </style>
 <style>
 .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:2rem}
@@ -71,10 +75,13 @@
 <p class="summary">At Atlassian, I work with customers to find the parts of their day that take longer than they should. Sometimes that means helping a developer write test cases. Sometimes it means giving an architect a starting point for a problem they’ve never solved before.</p>
 <div class="actions"><a class="button" href="#resume">View resume</a><a class="outline" href="https://www.linkedin.com/in/rankinab/">Connect on LinkedIn</a><a class="outline" href="https://github.com/amandabast">View GitHub profile</a></div>
 <section class="webinars" aria-labelledby="webinar-title">
-<h2 class="label" id="webinar-title">Recorded Atlassian webinars</h2>
-<a href="https://webinars.atlassian.com/atlassian/amer-beyond-the-agent-the-where-who-and-how-of-ai-workflows" target="_blank" rel="noopener noreferrer">Beyond the Agent: The Where, Who, and How of AI Workflows</a>
-<a href="https://atlassian.zoom.us/rec/play/tF4rSrpb-LjneYg4-t6S5rM7T3ZhdOAsz-qvTLSk2Ef7g7BYwcZbitSDNflL5wDfDEOaqvEjhFb2YWP7.l8JGGJiB6rUhcKF_?accessLevel=meeting&amp;hasValidToken=false&amp;canPlayFromShare=true&amp;from=share_recording_detail&amp;continueMode=true&amp;oldStyle=true&amp;componentName=rec-play&amp;originRequestUrl=https%3A%2F%2Fatlassian.zoom.us%2Frec%2Fshare%2FxqGhQeeMAtHQnqL6SZlo8bYHqVYiTNzs42ABs_hCxHmds4nf_lShIrxWJAeJXiF5.OUjlK9ERf4MC0NbR" target="_blank" rel="noopener noreferrer">Beyond the Agent: Design Patterns That Scale AI Across Your Organization</a>
-<a href="https://atlassian.zoom.us/rec/share/MTi146eVoPjBxhCGQD_yE4F_Qb1rHGeosmZBz7kHTwBflD-sFmCW4wTSJLGTqpJL.cMhaPrpM38RtWTQZ" target="_blank" rel="noopener noreferrer">Measure AI Impact for Business Value</a>
+<p class="label">Atlassian webinar series</p>
+<h2 id="webinar-title">Beyond the Agent</h2>
+<p class="series-intro">I set the strategy and created the content for this four-part series on choosing the right AI capability for the work. I presented Parts 2–4.</p>
+<a class="recording" href="https://webinars.atlassian.com/atlassian/amer-beyond-the-agent-the-where-who-and-how-of-ai-workflows" target="_blank" rel="noopener noreferrer"><span><strong>Part 2 · The Where, Who, and How of AI Workflows</strong><small>Where does AI fit in a workflow, and who makes the call?</small></span></a>
+<a class="recording" href="https://atlassian.zoom.us/rec/play/tF4rSrpb-LjneYg4-t6S5rM7T3ZhdOAsz-qvTLSk2Ef7g7BYwcZbitSDNflL5wDfDEOaqvEjhFb2YWP7.l8JGGJiB6rUhcKF_?accessLevel=meeting&amp;hasValidToken=false&amp;canPlayFromShare=true&amp;from=share_recording_detail&amp;continueMode=true&amp;oldStyle=true&amp;componentName=rec-play&amp;originRequestUrl=https%3A%2F%2Fatlassian.zoom.us%2Frec%2Fshare%2FxqGhQeeMAtHQnqL6SZlo8bYHqVYiTNzs42ABs_hCxHmds4nf_lShIrxWJAeJXiF5.OUjlK9ERf4MC0NbR" target="_blank" rel="noopener noreferrer"><span><strong>Part 3 · Design Patterns That Scale AI Across Your Organization</strong><small>How can teams reuse a workflow while keeping accountability clear?</small></span></a>
+<a class="recording" href="https://atlassian.zoom.us/rec/share/MTi146eVoPjBxhCGQD_yE4F_Qb1rHGeosmZBz7kHTwBflD-sFmCW4wTSJLGTqpJL.cMhaPrpM38RtWTQZ" target="_blank" rel="noopener noreferrer"><span><strong>Part 4 · Measure AI Impact for Business Value</strong><small>How do you tell whether AI improved decisions or the customer experience?</small></span></a>
+<a class="series-link" href="https://webinars.atlassian.com/s/beyond-the-agent/home" target="_blank" rel="noopener noreferrer">View all four sessions on Atlassian</a>
 </section>
 </div>
 <img class="hero-headshot" src="./amanda-bast-headshot.jpg" alt="Amanda Bast" width="927" height="1200">
