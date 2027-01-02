@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A day in the life of a Scrum Master | Amanda Bast</title>
-<meta name="description" content="I walked 150+ people through a Scrum Master’s day, from preparing for standup to explaining delivery risks to leadership.">
+<meta name="description" content="“Walk me through how you prep for standup.” Here’s how I use questions like this to design AI enablement around the work someone already does.">
 <style>
 :root{color-scheme:dark;--base:#131019;--panel:#1d1625;--ink:#fcf3fa;--soft:#d7c9d9;--accent:#f3a6cd;--line:#59445b;--serif:Georgia,serif}
 *{box-sizing:border-box}
@@ -52,22 +52,27 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-dec
 <header><a class="brand" href="./">Amanda Bast</a><nav aria-label="Main"><a href="./#work">Selected work</a><a href="./#architecture">Architecture</a><a href="./experience.html">Experience</a><a href="./#about">About</a><a href="./amanda-bast-resume.pdf">Resume (PDF)</a></nav></header>
 <main>
 <div class="intro">
-<p class="label">Enterprise AI adoption · Fortune 500</p>
+<p class="label">Role-based AI enablement</p>
 <h1>A day in the life of a Scrum <em>Master</em></h1>
-<p>I walked 150+ people through a Scrum Master’s day, from preparing for standup to explaining delivery risks to leadership.</p>
+<p>When someone tells me they spend 30 minutes prepping for standup, I’m curious what they’re doing in those 30 minutes. What do they have open? What are they looking for? And once they find it, what do they do with it?</p>
 </div>
 <section class="example">
-<div><h2>What’s worth bringing up at standup?</h2><p>A Scrum Master can read every ticket and still walk into standup wondering who needs help. I started the session with that question and showed how the work changes depending on who needs the answer.</p></div>
-<aside><ol><li><span>01</span>Prepare for standup</li><li><span>02</span>Coordinate with other teams</li><li><span>03</span>Look back across sprints</li></ol></aside>
+<div><h2>Walk me through your morning</h2>
+<p>I designed and led a customer enablement session around a Scrum Master’s day. I wanted people to see where they could use AI in the tools they already use, when it made sense to ask a follow-up question in chat, and what might be worth building an agent for.</p>
+<p>Here’s a fictional example of how that plays out. Your team is supposed to demo a new checkout flow on Friday. It’s Wednesday, and the ticket is still in progress. Would you bring it up at standup?</p></div>
+<aside><ol><li><span>01</span>Prep for standup</li><li><span>02</span>Follow up on a dependency</li><li><span>03</span>Take it to retro</li></ol></aside>
 </section>
-<section><h2>How I chose the AI capability</h2>
-<div class="steps"><article><h3>Start with a conversation</h3><p>I used conversational AI to prepare for standup. A useful follow-up question might be “Which of these tickets needs someone outside our team to move it forward?”</p></article>
-<article><h3>Make the risk actionable</h3><p>I showed how a custom agent could flag delivery risks. We worked through what another team needs to unblock a ticket and what leadership needs to know about the sprint commitment.</p></article>
-<article><h3>Look for a pattern</h3><p>For the retrospective, I used a reasoning model to compare two to four sprints. A blocker that keeps surfacing across teams deserves a different conversation from one that happened once.</p></article></div>
+<section><h2>Where does AI fit?</h2>
+<div class="steps">
+<article><h3>What changed since yesterday?</h3><p>If I’m already in the ticket, I can use the built-in AI summary to catch up on the comments. Turns out, the team is waiting on test data.</p><p>Now I have a question that goes beyond this ticket. I’d take that to chat and ask, “What else in this sprint needs that same test data? Show me where it’s mentioned.”</p></article>
+<article><h3>Who needs to know?</h3><p>If I’m checking for the same dependencies every morning, that’s where I’d consider a custom agent. I’d give it the sprint scope and the criteria for flagging a dependency. I’d still check the source before escalating.</p><p>I’d ask the data team, “Can we get the test data by noon tomorrow?” Leadership needs to know what we can still demo on Friday if we don’t get it.</p></article>
+<article><h3>Didn’t we talk about this last sprint?</h3><p>That’s the question I’d want to dig into before retro. I’d use a deeper reasoning model to compare the last two to four sprints and pull the examples behind any pattern it finds.</p><p>Were we consistently waiting on the data team, or were we asking for test data the day before we needed it? I’d want to know that before suggesting we change anything.</p></article>
+</div>
 </section>
-<section><h2>What we could measure</h2>
-<p>I trained more than 150 users in the session. Across the customer’s 150,000-seat organization, AI consumption grew 7× in four months. The session was one part of that broader adoption effort.</p><p>To understand whether sprint delivery improved, I’d also look at how long issues stayed blocked and how often the same dependencies carried over.</p>
-
+<section><h2>What I’d ask the following week</h2>
+<p>“When you sat down to prep for standup on Monday, what did you do differently?”</p>
+<p>If the summary saved you five minutes but you still spent half an hour figuring out who could unblock the work, that’s where I’d pick up the conversation.</p>
+<p><em>The checkout scenario and sample questions are illustrative. No customer data or session materials are included.</em></p>
 </section>
 </main>
 <footer><a href="./#work">← Back to selected work</a><a href="./#architecture">How I think about AI architecture →</a></footer>
