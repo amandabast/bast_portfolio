@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prompt Writer | Amanda Bast</title>
-<meta name="description" content="I built a workspace agent to help me write instructions that are easier to run, review and change.">
+<meta name="description" content="How I use a ChatGPT workspace agent to cut duplication and organize my agent instructions.">
 <style>
 :root{color-scheme:dark;--base:#131019;--panel:#1d1625;--ink:#fcf3fa;--soft:#d7c9d9;--accent:#f3a6cd;--line:#59445b;--serif:Georgia,serif}
 *{box-sizing:border-box}
@@ -54,19 +54,19 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-dec
 <div class="intro">
 <p class="label">Personal project · ChatGPT workspace agent</p>
 <h1>Prompt <em>Writer</em></h1>
-<p>I built a workspace agent to help me write instructions that are easier to run, review and change.</p>
+<p>I use Prompt Writer to keep my agent instructions crisp, cut duplication and create a repeatable structure.</p>
 </div>
 <section class="example">
-<div><h2>Where does this instruction belong?</h2><p>I’d find myself describing the same requirement in the goal, the process and the output template. If I changed my mind later, I had three places to update. I wanted a repeatable way to decide where each instruction belonged.</p></div>
+<div><h2>One requirement, three places</h2><p>I’d catch myself putting the same requirement in the goal, the process and the output template. One small change meant updating all three.</p></div>
 <aside><ol><li><span>01</span>Define a good result</li><li><span>02</span>Identify the likely failure</li><li><span>03</span>Review the outline together</li></ol></aside>
 </section>
 <section><h2>An example from a review workflow</h2>
-<div class="steps"><article><h3>Define the input</h3><p>Suppose I want an agent to score a proposal. I’d give it the proposal and the rubric, then tell it who will use the review.</p></article>
-<article><h3>Prevent a bad guess</h3><p>The failure I care about is a confident score with no supporting evidence. That belongs in the constraints. Leave the score unset when evidence is missing.</p></article>
-<article><h3>Make gaps visible</h3><p>The output template can give each criterion a place for the score and supporting evidence. A reviewer can see exactly where more information is needed.</p></article></div>
+<div class="steps"><article><h3>Define the input</h3><p>I’d provide the proposal and scoring rubric and specify who will use the review.</p></article>
+<article><h3>Set the constraint</h3><p>If the proposal doesn’t provide enough evidence, flag what’s missing and leave the score unset. I put that rule in the constraints.</p></article>
+<article><h3>Structure the output</h3><p>The output template gives the reviewer a score and supporting evidence for each criterion.</p></article></div>
 </section>
-<section><h2>Why I review the outline first</h2>
-<p>I configured Prompt Writer to sketch the structure and check the direction with me before writing the full instructions. That gives me a chance to catch a missing input before we spend time refining the wording.</p><p>If I ask an agent to critique its own work, Prompt Writer separates evaluation into another pass with an explicit rubric.</p>
+<section><h2>Reviewing the outline</h2>
+<p>I configured Prompt Writer to run the outline by me first. If I’ve left out something that would change the design, it asks one focused question.</p><p>When an agent needs to critique its own work, Prompt Writer puts that review in a separate pass with an explicit rubric.</p>
 <a class="button" href="https://github.com/amandabast/amanda_prompt_writer">View Prompt Writer on GitHub ↗</a>
 </section>
 </main>
