@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Social Story Writer | Amanda Bast</title>
-<meta name="description" content="How Amanda Bast designed a workspace agent to help caregivers and educators create personalized, autism-affirming stories and illustrated PDF books.">
+<meta name="description" content="Why I built Social Story Writer: a workspace agent that helps me write autism-affirming stories for my son, including his first plane ride and the sounds that overwhelm him.">
 <style>
 :root{color-scheme:dark;--base:#131019;--panel:#1d1625;--ink:#fcf3fa;--soft:#d7c9d9;--accent:#f3a6cd;--line:#59445b;--serif:Georgia,serif}
 *{box-sizing:border-box}
@@ -44,6 +44,7 @@ li span{font: .85rem system-ui;color:var(--accent)}
 .books h3{font-size:clamp(1.6rem,3vw,2rem)}
 .books p{margin:1rem 0 1.5rem}
 .books .button{margin-top:auto}
+.section-copy{max-width:47rem}
 @media(max-width:760px){.books,.example,.steps{grid-template-columns:1fr}}
 nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--accent)}h1{overflow-wrap:break-word}
 </style>
@@ -54,56 +55,73 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-dec
 <div class="intro">
 <p class="label">Personal project · Workspace agent</p>
 <h1>Social Story <em>Writer</em></h1>
-<p>I built Social Story Writer to help caregivers and educators write short, autism-affirming stories from a child’s point of view. Once they approve the story, the agent can turn it into an illustrated PDF.</p>
+<p>I built Social Story Writer for my son. He is autistic, and sounds can overwhelm him. We were getting ready for his first trip on an airplane, and I wanted a story we could read together before we ever got to the airport.</p>
+<p>A friend sent me a social story she had written for her kids. I wanted to adapt it for our trip and for the sensory challenges my son actually has.</p>
 <a class="button" href="https://github.com/amandabast/social_story_writer">View project on GitHub ↗</a>
 </div>
+<section class="example" aria-labelledby="why">
+<div>
+<p class="label">Why I built it</p>
+<h2 id="why">The first draft still took too much work</h2>
+<p>I used AI to adjust my friend’s story, then kept going back to change the wording by hand. I needed the language to stay autism-affirming, and I needed the story to account for how overwhelming sound can be for him.</p>
+<p>The pictures were a second problem. I was pulling images from Google that didn’t match each other, and they weren’t very appealing to a child. I wanted one illustrated book that felt like the same story from the first page to the last.</p>
+</div>
+<aside aria-label="Pages from My First Plane Ride">
+<p class="label">From his plane story</p>
+<ol>
+<li><span>01</span>The airport may have lots of people, bright lights, and loud sounds.</li>
+<li><span>02</span>The engines may sound loud, and I may feel the plane move.</li>
+<li><span>03</span>Sometimes the plane may shake or make new sounds.</li>
+<li><span>04</span>I can tell or show my grown-up how I feel and ask for help.</li>
+</ol>
+</aside>
+</section>
+<section aria-labelledby="purpose">
+<p class="label">What I wanted the agent to do</p>
+<h2 id="purpose">Start with this child, then write the story</h2>
+<p class="section-copy">I set the agent up with the context I kept having to restate: autism-affirming language, sensory sensitivities, and adaptive tools like AAC devices. A caregiver can share as much as they know about their child, including age, the sensitivities that matter for them, and how they communicate. The more of those details they can give, the more specific the draft can be.</p>
+<div class="steps">
+<div><h3>1. Choose a starting point</h3><p>A caregiver can write a new story, revise a story they already have, or adapt a story that worked for another situation.</p></div>
+<div><h3>2. Review the outline first</h3><p>The agent presents the story outline before it generates anything else. We can change the wording, the sequence and the supports while the story is still easy to edit.</p></div>
+<div><h3>3. Illustrate the approved story</h3><p>Once the story is approved, the agent can turn it into a PDF. I ask it to keep the characters, settings and pictures consistent across every page.</p></div>
+</div>
+</section>
+<section class="example" aria-labelledby="plane">
+<div>
+<p class="label">Our first flight</p>
+<h2 id="plane">Writing the trip from his perspective</h2>
+<p>For a first plane ride, the sequence is pretty easy to list. Checking bags. Going through security. Waiting at the gate. Taking off.</p>
+<p>The harder part was sound. I knew the airport and the engines might be loud for him. I described what he might hear, and I left room for him to decide how that felt. A later page is about telling or showing a grown-up and asking for help.</p>
+<p>I also wanted the story to include only help we could actually give him. If a child uses an AAC button that says “break,” the story keeps that word. A quieter place belongs in the story after I confirm one is available.</p>
+</div>
+<aside aria-label="What I check in a draft">
+<p class="label">What I check in a draft</p>
+<ol>
+<li><span>01</span>Would he recognize the words?</li>
+<li><span>02</span>Does the story name the sounds he might hear?</li>
+<li><span>03</span>Can he ask for the help I’ve described?</li>
+<li><span>04</span>Could I follow through if he asked?</li>
+</ol>
+</aside>
+</section>
 <section id="stories" aria-labelledby="stories-title">
 <h2 id="stories-title">Example stories</h2>
 <div class="books">
 <article>
-<h3>My Jacket Story</h3>
-<p>A child describes how a jacket feels and works with a grown-up to choose a comfortable, warm layer.</p>
-<a class="button" href="./stories/My_Jacket_Story.pdf" aria-label="View PDF of My Jacket Story">View PDF →</a>
-</article>
-<article>
 <h3>My First Plane Ride</h3>
-<p>A first flight from the child’s perspective, including airport sounds, unfamiliar sensations and ways to ask for help.</p>
+<p>The book I made for my son’s first flight, including airport sounds, takeoff and ways to ask a grown-up for help.</p>
 <a class="button" href="./stories/my_first_plane_ride.pdf" aria-label="View PDF of My First Plane Ride">View PDF →</a>
 </article>
-</div>
-</section>
-<section class="example" aria-labelledby="why">
-<div>
-<p class="label">A design decision</p>
-<h2 id="why">The button says “break”</h2>
-<p>Picture a five-year-old at a school assembly. The clapping gets loud and they want a break.</p>
-<p>The button on their communication device says “break.” If the agent changes that to “I need some quiet time,” the story no longer matches the button.</p>
-<p>I wrote the instructions to keep the child’s exact vocabulary through every edit and include only supports the adult confirms are available.</p>
-</div>
-<aside aria-label="Example six-page story">
-<p class="label">Sample story · Our school assembly</p>
-<ol>
-<li><span>01</span>My class is going to an assembly.</li>
-<li><span>02</span>I might hear people clap.</li>
-<li><span>03</span>The clapping might sound loud to me.</li>
-<li><span>04</span>I can wear my ear defenders.</li>
-<li><span>05</span>I can press “break” on my device.</li>
-<li><span>06</span>I can go to a quiet hallway with a grown-up.</li>
-</ol>
-</aside>
-</section>
-<section aria-labelledby="process">
-<p class="label">Agent design</p>
-<h2 id="process">Writing the book together</h2>
-<div class="steps">
-<div><h3>1. Draft the story</h3><p>The adult describes the situation or shares an existing story. The agent explains what might happen without assuming how the child will feel.</p></div>
-<div><h3>2. Adapt it together</h3><p>When a caregiver asks for shorter sentences, the child’s words, choices and sensory supports need to carry over.</p></div>
-<div><h3>3. Approve and illustrate</h3><p>After approval, the agent illustrates the story. I ask it to preserve the wording, keep characters and settings consistent and check the PDF.</p></div>
+<article>
+<h3>My Jacket Story</h3>
+<p>A later story from the same agent. He can point to the part of a jacket that bothers him and work with a grown-up to choose a warmer layer that feels better.</p>
+<a class="button" href="./stories/My_Jacket_Story.pdf" aria-label="View PDF of My Jacket Story">View PDF →</a>
+</article>
 </div>
 </section>
 <section aria-labelledby="test">
-<h2 id="test">Testing the assembly story</h2>
-<p style="max-width:46rem">I ask for six pages, then one short sentence per page. Before I approve illustrations, I check that “break,” the ear defenders and the quiet hallway survived both edits. With a separate cover, the finished PDF should have seven pages.</p>
+<h2 id="test">Testing a revision</h2>
+<p class="section-copy">When I ask for a shorter version, I check that the child’s words, sensory details and confirmed supports are still there. Illustrations wait until the story is approved. With a separate cover, a six-page story should become a seven-page PDF.</p>
 <a href="https://github.com/amandabast/social_story_writer/blob/main/AGENT_INSTRUCTIONS.md">Read the agent instructions on GitHub ↗</a>
 </section>
 </main>
