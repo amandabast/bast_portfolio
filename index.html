@@ -62,13 +62,15 @@
 .certification-list small{display:block;margin-top:.3rem}
 @media(max-width:720px){.skills-grid,.certification-list{grid-template-columns:1fr}}
 @media print{#skills{padding-block:1rem}#skills h3,#skills strong,#skills li,.skills-summary{color:#222}.skills-grid,.certification-list{grid-template-columns:1fr}.skills-grid>div,.certification-list li{break-inside:avoid}}
+.projects article{display:flex;flex-direction:column}.projects article a{margin-top:auto;padding-top:.5rem;color:var(--accent);font-weight:600}.nav nav{row-gap:.5rem}
+#resume-title{font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-.05em}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell nav">
 <a class="brand" href="#main">Amanda Bast</a>
-<nav aria-label="Main"><a href="#work">Selected work</a><a href="#architecture">Architecture</a><a href="#resume">Resume</a><a href="#about">About</a></nav>
+<nav aria-label="Main"><a href="#work">Selected work</a><a href="#architecture">Architecture</a><a href="./experience.html">Experience</a><a href="#about">About</a><a href="./amanda-bast-resume.pdf">Resume (PDF)</a></nav>
 </header>
 <main id="main">
 <section class="hero shell" aria-labelledby="intro">
@@ -77,7 +79,7 @@
 <h1 id="intro">Amanda <em>Bast</em></h1>
 <p class="lede">I build AI agents and automate workflows for enterprise teams.</p>
 <p class="summary">At Atlassian, I work with customers to find the parts of their day that take longer than they should. Sometimes that means helping a developer write test cases. Sometimes it means giving an architect a starting point for a problem they’ve never solved before.</p>
-<div class="actions"><a class="button" href="#resume">View resume</a><a class="outline" href="https://www.linkedin.com/in/rankinab/">Connect on LinkedIn</a><a class="outline" href="https://github.com/amandabast">View GitHub profile</a></div>
+<div class="actions"><a class="button" href="#work">Explore my work</a><a class="outline" href="https://www.linkedin.com/in/rankinab/">Connect on LinkedIn</a><a class="outline" href="https://github.com/amandabast">View GitHub profile</a></div>
 </div>
 <img class="hero-headshot" src="./amanda-bast-headshot.jpg" alt="Amanda Bast" width="927" height="1200">
 <section class="webinars" aria-labelledby="webinar-title">
@@ -106,46 +108,29 @@
 <p class="label">Applied AI &amp; enterprise delivery</p>
 <h2 id="work-title">Selected work</h2>
 <div class="projects">
-<!-- Add repository and recording links to a project when public URLs are available. -->
 <article>
-<p class="label">Multi-agent architecture</p>
-<h3>A starting point for an unfamiliar use case</h3>
-<p>Preparing for a customer workshop could take hours if the architect hadn’t worked on that use case before. I built a system in which a lead agent coordinates specialized subagents to draw on product guides, support documentation, and industry practices.</p>
-<p>The architect gets a <strong>solution bill of materials</strong> that connects the customer’s challenges, stakeholders, and success measures to specific agents, automations, integrations, and implementation steps.</p>
+<p class="label">Jira release agent · Work in progress</p>
+<h3>Release Risk &amp; Dependency Analyst</h3>
+<p>Two teams are changing the same application. Does that put the release at risk? I’m building an agent to surface the Jira evidence behind that conversation.</p>
+<a href="./release-risk.html" aria-label="Read case study for Release Risk &amp; Dependency Analyst">Read case study →</a>
 </article>
 <article>
-<p class="label">AI in software development</p>
-<h3>Giving developers time back with Zephyr</h3>
-<p>I integrated an AI workflow with Zephyr to generate test cases for a 1,200-seat enterprise customer. Each developer saved 20–30 minutes a week.</p>
-<p>Across the organization, that adds up to an estimated <strong>400–600 engineering hours a week</strong>. I also identified an opportunity to extend the workflow to Zephyr’s 220,000 monthly active users worldwide.</p>
-</article>
-<article>
-<p class="label">Global AI delivery</p>
-<h3>Sharing expertise across 20+ architects</h3>
-<p>My team and I reviewed a year of customer requests and implementations. We picked <strong>36 use cases</strong> based on what customers asked for and what we delivered most often.</p>
-<p>I paired the agent with discovery templates, workflow diagrams, and delivery guides. Architects around the world spent less time preparing and could take on projects outside their usual specialties.</p>
-</article>
-<article>
-<p class="label">Enterprise AI adoption</p>
+<p class="label">Enterprise AI adoption · Fortune 500</p>
 <h3>A day in the life of a Scrum Master</h3>
-<p>I trained 150+ users at a Fortune 500 company to prepare for standups with conversational AI, flag delivery risks with custom agents, and use reasoning models to spot recurring blockers across sprints.</p>
-<p>We also worked through sprint reports and leadership updates. The training helped drive <strong>7× growth in AI consumption in four months</strong> across the 150,000-seat organization.</p>
+<p>I walked 150+ people through a Scrum Master’s day, from preparing for standup to explaining delivery risks to leadership.</p>
+<a href="./scrum-master.html" aria-label="Read case study for A day in the life of a Scrum Master">Read case study →</a>
 </article>
-<article class="story-card">
-<div>
+<article>
 <p class="label">Personal project · AI agent</p>
 <h3>Social Story Writer</h3>
-<p>How do you explain a loud school assembly to a child who uses a communication device? I built an agent that helps caregivers and educators write and illustrate stories using the child’s own words, sensory needs, and available supports.</p>
-</div>
-<a class="outline" href="./social-story-writer.html" aria-label="Explore the Social Story Writer project">Explore the project →</a>
+<p>How do you explain a loud school assembly to a child who uses a communication device? I built an agent to help caregivers create illustrated stories in the child’s own words.</p>
+<a href="./social-story-writer.html" aria-label="Read case study for Social Story Writer">Read case study →</a>
 </article>
-<article class="story-card">
-<div>
-<p class="label">Personal project · AI agent</p>
+<article>
+<p class="label">Personal project · ChatGPT workspace agent</p>
 <h3>Prompt Writer</h3>
-<p>I built Prompt Writer to keep my agent instructions crisp and avoid repeating the same guidance across sections. It gives me a repeatable framework for deciding what belongs in the inputs, constraints, process, and output template.</p>
-</div>
-<a class="outline" href="https://github.com/amandabast/amanda_prompt_writer" aria-label="View Prompt Writer on GitHub">View on GitHub ↗</a>
+<p>I built a workspace agent to help me write instructions that are easier to run, review and change.</p>
+<a href="./prompt-writer.html" aria-label="Read case study for Prompt Writer">Read case study →</a>
 </article>
 </div>
 </section>
@@ -187,121 +172,9 @@
 </details>
 </div>
 </section>
-<section class="resume-band" id="resume" aria-labelledby="resume-title">
-<div class="shell section resume">
-<div><p class="label">Career experience</p><h2 id="resume-title">Resume</h2><p class="summary">I’ve spent more than a decade designing and integrating enterprise systems. I started with service management workflows, SQL, and APIs. Today I build multi-agent systems and help customers measure what changes when teams put AI to work.</p><div class="actions print-hide"><a class="button" href="./amanda-bast-resume.pdf">View PDF</a><a class="outline" href="./amanda-bast-resume.pdf" download>Download PDF</a></div></div>
-<div class="roles">
-  <article>
-    <p class="label">Atlassian · Nov 2025–Present</p>
-    <h3>Senior Customer Success Architect (AI)</h3>
-    <ul>
-      <li><strong>Built a multi-agent system</strong> for solution design. I defined the output schema that connects customer needs and KPIs to product capabilities and implementation steps.</li>
-      <li><strong>Integrated AI test case generation with Zephyr</strong>, saving a 1,200-seat customer an estimated 400–600 engineering hours per week.</li>
-      <li><strong>Standardized AI delivery for 20+ architects</strong> by co-developing a global approach to 36 use cases based on 12 months of customer and implementation data.</li>
-      <li><strong>Trained 150+ users</strong> in Scrum Master workflows with AI, contributing to 7× growth in AI consumption in four months at a Fortune 500 customer.</li>
-      <li><strong>Directed nine enterprise AI engagements in H1 2026</strong> from discovery and success criteria through deployment and training. Customers averaged a 175% increase in AI consumption.</li>
-      <li><strong>Influenced the product roadmap</strong> by bringing customer requirements for autonomous agent identity and governance to product leadership.</li>
-    </ul>
-  </article>
-  <article>
-    <p class="label">Atlassian · Jan 2023–Nov 2025</p>
-    <h3>Senior Partner Solutions Architect</h3>
-    <ul>
-      <li><strong>Designed a configuration management database (CMDB)</strong> for a Fortune 500 prospect to support 5M+ records from 15+ sources. I selected native, custom, or third-party integrations for each source.</li>
-      <li><strong>Influenced $6.9M in bookings</strong> and 27,000+ Jira Service Management seats with a 72% win rate in H2 2024.</li>
-      <li><strong>Grew partner bookings 121% year over year</strong> in H1 2025 through partner training, architecture reviews, and technical pre-sales. I also helped partners develop AI services.</li>
-      <li><strong>Launched partner-led webinars.</strong> One in 2024 generated 48 leads, 25 opportunities, six closed deals, and $160K in bookings.</li>
-    </ul>
-  </article>
-  <article>
-    <p class="label">T4S Partners · Jul 2018–Dec 2022</p>
-    <h3>Principal Consultant</h3>
-    <ul>
-      <li><strong>Designed and delivered enterprise IT service management solutions</strong>, including a year-long engagement valued at $500K+.</li>
-      <li><strong>Built REST API integrations for Cherwell</strong>, handling authentication, request payloads, and responses. I worked with a third-party mobile team to map fields, define actions, and troubleshoot API calls.</li>
-      <li><strong>Wrote SQL queries and database views</strong>, automated workflows with expressions and business logic, and integrated identity providers for authentication and role-based access.</li>
-      <li><strong>Managed and mentored 2–4 junior consultants</strong> across concurrent projects, setting technical requirements, planning implementations, and allocating resources.</li>
-    </ul>
-  </article>
-  <article>
-    <p class="label">Spark Synergy · Jul 2017–Jul 2018</p>
-    <h3>Principal Consultant</h3>
-    <p>Led an HR onboarding and offboarding implementation for a 40,000-employee company and managed timelines and acceptance criteria across project phases.</p>
-  </article>
-  <article>
-    <p class="label">Flycast Partners · Oct 2015–Jul 2017</p>
-    <h3>Cherwell ITSM Consultant</h3>
-    <p>Implemented ITIL processes, workflow automation, data integrations, user interfaces, and business logic for small businesses and enterprises.</p>
-  </article>
-  <article>
-    <p class="label">Texas Army National Guard · Jul 2013–Jul 2021</p>
-    <h3>Field Artillery Captain</h3>
-    <p>Commanded and developed 20+ personnel, overseeing readiness, performance coaching, and individualized training.</p>
-  </article>
-  <article>
-    <h3>Earlier experience</h3>
-    <p>Systems Analyst, City of College Station (2012–2015) · IT Analyst, Computer Task Group (2011–2012)</p>
-  </article>
-  <article>
-    <h3>Education</h3>
-    <p>B.S. in Information Systems, Clarkson University (2011).</p>
-  </article>
-</div>
-</div>
-</section>
 <section class="shell section about" id="about" aria-labelledby="about-title">
 <div><p class="label">A little more about me</p><h2 id="about-title">How I work</h2></div>
 <div><p>I’m a systems thinker. I like figuring out where a workflow gets stuck, what people need to move it forward, and how we’ll know the change helped.</p><p>Technical consulting taught me to stay close to how things get implemented. Leading teams in the Guard taught me to make expectations clear and give people room to take ownership. I bring both to how I work with customers and develop the people around me.</p><p>Outside work, I paint special event banners and I’m learning how to play mahjong!</p></div>
-</section>
-<section class="shell section" id="skills" aria-labelledby="skills-title">
-<h2 id="skills-title">Skills &amp; Expertise</h2>
-<div class="skills-grid">
-  <div>
-    <h3>AI &amp; Agents</h3>
-    <ul>
-      <li>Enterprise AI adoption strategy</li>
-      <li>Multi-agent architecture and orchestration</li>
-      <li>Context engineering and knowledge grounding</li>
-      <li>Prompt engineering and structured outputs</li>
-      <li>Model Context Protocol (MCP)</li>
-      <li>Agent governance, identity, and access</li>
-      <li>AI use case discovery and prioritization</li>
-    </ul>
-  </div>
-  <div>
-    <h3>Platforms &amp; Tools</h3>
-    <ul>
-      <li><strong>AI</strong> &middot; Rovo, ChatGPT, Codex, Claude</li>
-      <li><strong>Enterprise collaboration</strong> &middot; Jira, Confluence, Atlassian Analytics</li>
-      <li><strong>Service management</strong> &middot; Jira Service Management, Cherwell Service Management, Ivanti Service Management</li>
-      <li><strong>Software development lifecycle</strong> &middot; GitHub, Cursor</li>
-      <li><strong>Automation &amp; integration</strong> &middot; n8n, REST APIs, SQL</li>
-    </ul>
-  </div>
-  <div>
-    <h3>Domains</h3>
-    <ul>
-      <li>IT Service Management &amp; Enterprise Service Management (ITSM/ESM)</li>
-      <li>Software Development Lifecycle (SDLC)</li>
-      <li>Business process automation and employee workflows</li>
-      <li>Asset &amp; Configuration Management (CMDB)</li>
-      <li>REST API development, authentication, and JSON payloads</li>
-      <li>SQL views, data mapping, and transformation</li>
-      <li>Identity provider integration and role-based access control</li>
-    </ul>
-  </div>
-</div>
-<p class="skills-summary">I lead customers from discovery and technical scoping through proofs of concept, implementation, and adoption, aligning teams around clear outcomes.</p>
-<div class="certifications">
-  <h3>Certifications &amp; Badges</h3>
-  <ul class="certification-list">
-    <li><strong>Applied AI Foundations</strong><span>OpenAI</span><small>Issued November 2026 &middot; Expires May 2027</small></li>
-    <li><strong>AI Foundations</strong><span>OpenAI</span><small>Issued November 2026 &middot; Expires May 2027</small></li>
-    <li><strong>AI Fluency &mdash; Framework &amp; Foundations</strong><span>Anthropic &middot; 2026</span></li>
-    <li><strong>Rovo Fundamentals</strong><span>Atlassian &middot; 2026</span></li>
-    <li><strong>AI Expert</strong><span>Section School &middot; 2025</span><small>AI adoption strategy, custom GPTs, and AI ROI business cases</small></li>
-  </ul>
-</div>
 </section>
 </main>
 <footer class="shell footer">
@@ -317,3 +190,4 @@
 </footer>
 </body>
 </html>
+
