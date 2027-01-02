@@ -77,16 +77,16 @@
 <div class="intro">
 <p class="label">Applied AI architect · College Station, Texas</p>
 <h1 id="intro">Amanda <em>Bast</em></h1>
-<p class="lede">I build AI agents and automate workflows for enterprise teams.</p>
-<p class="summary">At Atlassian, I work with customers to find the parts of their day that take longer than they should. Sometimes that means helping a developer write test cases. Sometimes it means giving an architect a starting point for a problem they’ve never solved before.</p>
+<p class="lede">I design AI workflows around how people actually work.</p>
+<p class="summary">At Atlassian, I work with enterprise teams to decide where AI fits in their day and how much reasoning each task calls for. Sometimes I build a custom agent. Other times, the feature they need is already in the tool they’re using.</p>
 <div class="actions"><a class="button" href="#work">Explore my work</a><a class="outline" href="https://www.linkedin.com/in/rankinab/">Connect on LinkedIn</a><a class="outline" href="https://github.com/amandabast">View GitHub profile</a></div>
 </div>
 <img class="hero-headshot" src="./amanda-bast-headshot.jpg" alt="Amanda Bast" width="927" height="1200">
-<section class="webinars" aria-labelledby="webinar-title">
+<section id="beyond-the-agent" class="webinars" aria-labelledby="webinar-title">
 <div>
 <p class="label">Atlassian · Global workshop series</p>
 <h2 id="webinar-title">Beyond the Agent</h2>
-<p>When does a team need an AI agent, and when would a simple search do? I designed this four-part series to help teams choose the right AI capability, build it into their workflows, and measure what changed.</p>
+<p>“Where should I use AI?” and “How much thinking do I need it to do?” are two different questions. I designed this four-part series to help teams work through both, put those decisions into practice, and measure what changed.</p>
 <p>I set the strategy and wrote the content and speaker notes for all four sessions. I presented the entire series in the Americas and guided architects in two other regions who delivered it locally.</p>
 <a class="series-link" href="https://webinars.atlassian.com/s/beyond-the-agent/home" target="_blank" rel="noopener noreferrer">View all four sessions on Atlassian</a>
 </div>
@@ -117,7 +117,7 @@
 <article>
 <p class="label">Role-based AI enablement</p>
 <h3>A day in the life of a Scrum Master</h3>
-<p>“Walk me through how you prep for standup.” Here’s how I use questions like this to design AI enablement around the work someone already does.</p>
+<p>Why I used chat for standup prep, a custom agent for delivery risks, and deeper reasoning to explore whether a team was overcommitting.</p>
 <a href="./scrum-master.html" aria-label="Read walkthrough for A day in the life of a Scrum Master">Read walkthrough →</a>
 </article>
 <article>
@@ -147,6 +147,10 @@
 <p>I start by taking apart the workflow and distinguishing between steps that require judgment and those that are collecting inputs, applying known business logic, or moving information from one place to another. Just because AI can perform a step doesn't mean it needs to. If I already know the rules, I'd rather control how those rules are executed and use AI where there is value in its ability to interpret information and make decisions.</p>
 </details>
 <details open>
+<summary>Where should someone interact with AI?</summary>
+<p>If someone’s halfway through writing a story in Jira, why ask them to leave Jira to finish it? For a quick rewrite, I’d start with what’s already there. For a question that spans several tickets, I might use chat. And if I’d have to hand everyone a page of instructions to get them to assess risk the same way, I’d look at building those instructions into an agent.</p>
+</details>
+<details>
 <summary>What context does the model need?</summary>
 <p>I think about what information I would need if I were the person responsible for making that decision. Where does that information live? What makes it relevant? Can I narrow it down before the model ever sees it? I want to be intentional about what I'm putting into context, how I'm retrieving it, and what I'm asking the model to do with it. Sometimes improving the quality of the output has less to do with the model and more to do with how I've architected the inputs.</p>
 </details>
@@ -156,7 +160,7 @@
 </details>
 <details>
 <summary>Which model fits the task?</summary>
-<p>I don't think about model selection exclusively at the solution level. I think about it at the task level. Not every step requires the same depth of reasoning, and I don't necessarily need the most capable model to accomplish every task. I want to understand where a more capable model actually makes a meaningful difference in the quality of the outcome and balance that against cost and latency.</p>
+<p>I can ask two questions in the same chat and want very different levels of reasoning. “What carried over last sprint?” is something I’d expect to answer with a query. “Do we keep overcommitting?” takes more digging. I’d use the sprint data to check what changed, then see whether a deeper reasoning model does a better job of weighing competing explanations. That’s how I’d decide if the extra time and cost are worth it.</p>
 </details>
 <details>
 <summary>How will I know when it's wrong?</summary>
