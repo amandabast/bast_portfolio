@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Change Evaluator | Amanda Bast</title>
-<meta name="description" content="How I designed a ChatGPT workspace agent to evaluate Jira Service Management change requests against 13 checks before review.">
+<meta name="description" content="How I designed a ChatGPT workspace agent that measures every Jira change request against one quality standard technicians can use while they build the plan.">
 <style>
 :root{color-scheme:dark;--base:#131019;--panel:#1d1625;--ink:#fcf3fa;--soft:#d7c9d9;--accent:#f3a6cd;--line:#59445b;--serif:Georgia,serif}
 *{box-sizing:border-box}
@@ -44,6 +44,12 @@ li span{font: .85rem system-ui;color:var(--accent)}
 .books h3{font-size:clamp(1.6rem,3vw,2rem)}
 .books p{margin:1rem 0 1.5rem}
 .books .button{margin-top:auto}
+.outcomes > p{max-width:47rem}
+.outcomes ol{margin-top:1.6rem}
+.outcomes li{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;align-items:start;font:inherit;padding:1.15rem 0}
+.outcomes li span{padding-top:.4rem}
+.outcomes h3{font-size:1.45rem;margin:0 0 .45rem}
+.outcomes li p{margin:0}
 @media(max-width:760px){.books,.example,.steps{grid-template-columns:1fr}}
 nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--accent)}h1{overflow-wrap:break-word}
 </style>
@@ -54,18 +60,32 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-dec
 <div class="intro">
 <p class="label">Jira Service Management · ChatGPT workspace agent</p>
 <h1>Change <em>Evaluator</em></h1>
-<p>I built Change Evaluator to check whether a Jira Service Management change request gives the Change Advisory Board (CAB) enough evidence to assess the business case, risk, impact, execution plan, controls and rollback.</p>
-<p>The CAB still decides whether to approve the change.</p>
+<p>I built Change Evaluator to measure every Jira Service Management change against the same quality standard. A technician can run that review while the change plan is still taking shape, see what is missing and revise the request before submitting it.</p>
+<p>The 13 checks cover the business case, risk, impact, execution plan, controls and rollback. CAB still decides whether to approve a change that reaches the board.</p>
 <a class="button" href="https://github.com/amandabast/change_evaluator_agent/blob/main/agent_instructions.md">Read my agent instructions on GitHub</a>
 </div>
+<section class="outcomes" aria-labelledby="outcomes-title">
+<p class="label">Business value</p>
+<h2 id="outcomes-title">A shared standard for every change</h2>
+<p>I wanted every change measured the same way. Technicians can use that standard while they write the plan, check their own work and fix gaps before they submit.</p>
+<ol>
+<li><span>01</span><div><h3>One quality standard for every change</h3><p>Every request is measured against the same checks for business alignment, risk, impact, execution readiness, accountability, approvals and communication.</p></div></li>
+<li><span>02</span><div><h3>Technicians can evaluate as they plan</h3><p>They can run the review while writing the change, then adjust the implementation plan, testing, rollback and approvals before they submit.</p></div></li>
+<li><span>03</span><div><h3>Higher-quality changes submitted to CAB</h3><p>Requests that reach the board arrive with enough evidence to assess the business case, risk, impact, execution plan, controls and rollback.</p></div></li>
+<li><span>04</span><div><h3>Fewer changes returned for rework</h3><p>Missing plans, testing, approvals and rollback details get flagged while the technician is still building the change.</p></div></li>
+<li><span>05</span><div><h3>Higher change approval rate</h3><p>When submissions are more complete, more of them should be ready for CAB to approve.</p></div></li>
+<li><span>06</span><div><h3>Less risky changes</h3><p>The evaluation checks risk, impact, mitigations and rollback, so those gaps get caught while the change is still being written.</p></div></li>
+<li><span>07</span><div><h3>Less downtime</h3><p>Ideally, catching those gaps reduces the chance a change has to be rolled back or puts a bug into production.</p></div></li>
+</ol>
+</section>
 <section class="example">
-<div><h2>When the attachment is restricted</h2>
-<p>If I’ve attached a rollback plan and the agent can’t open it, the last thing I want is a comment asking me to write a rollback plan.</p>
-<p>I configured the agent to leave that rating unset and flag the access issue.</p></div>
-<aside><h3>Rollback plan examples</h3><ol>
-<li><span>Pass</span>Restore the previous configuration in 10 minutes, then verify service health within 5 minutes.</li>
-<li><span>Fail</span>“Revert if needed” is the entire plan.</li>
-<li><span>Unset</span>The only plan is in a file the agent can’t open.</li>
+<div><h2>Build the change against the standard</h2>
+<p>Once the checks are written down, a technician has a target to work toward. They can evaluate the request, see which checks fail and revise the plan before they submit it.</p>
+<p>I want those gaps to show up while the technician is still writing the plan.</p></div>
+<aside><ol>
+<li><span>01</span>Check the request against the 13 standards</li>
+<li><span>02</span>See which evidence is missing or incomplete</li>
+<li><span>03</span>Revise the plan and evaluate again</li>
 </ol></aside>
 </section>
 <section><h2>How I structured the review</h2>
@@ -74,8 +94,9 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-dec
 <article><h3>Apply 13 checks</h3><p>The rubric covers business alignment, risk and impact, execution readiness, accountability, approvals and communication. Each rating requires a citation and a rationale of 50 words or fewer.</p></article>
 <article><h3>Determine readiness</h3><p>Any unresolved check means “Not determined.” Otherwise, a failed check means “Needs Revision.” To pass, every applicable check must pass and exemptions need documentation.</p></article>
 </div></section>
-<section><h2>Checking approvals</h2>
-<p>The agent can judge whether a business case explains the problem and expected outcome. For a required pre-CAB approval, I want the actual approval record. A comment saying “CAB will approve” doesn’t count.</p>
+<section><h2>Automate the review at submission</h2>
+<p>Today a technician can run this evaluation in the workspace. The longer-term path is to run the same checks automatically when a change is submitted.</p>
+<p>If the request does not pass, it can go back to the submitter with the failed checks. CAB can then spend its review time on changes that already meet the standard.</p>
 </section>
 </main>
 <footer><a href="./#work">← Back to selected work</a><a href="./#architecture">How I think about AI architecture →</a></footer>
