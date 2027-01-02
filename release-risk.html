@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release Risk &amp; Dependency Analyst | Amanda Bast</title>
-<meta name="description" content="Two teams are changing the same application. Does that put the release at risk? I’m building an agent to surface the Jira evidence behind that conversation.">
+<meta name="description" content="A work-in-progress Jira dashboard and agent for reviewing scope changes, shared applications and linked blockers.">
 <style>
 :root{color-scheme:dark;--base:#131019;--panel:#1d1625;--ink:#fcf3fa;--soft:#d7c9d9;--accent:#f3a6cd;--line:#59445b;--serif:Georgia,serif}
 *{box-sizing:border-box}
@@ -54,19 +54,19 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-dec
 <div class="intro">
 <p class="label">Work in progress · Jira</p>
 <h1>Release Risk &amp; Dependency <em>Analyst</em></h1>
-<p>Two teams are changing the same application. Does that put the release at risk? I’m building an agent to surface the Jira evidence behind that conversation.</p>
+<p>I’m building a release risk agent with the OpenAI Agents SDK. The prototype reads Jira through MCP.</p>
 </div>
 <section class="example">
-<div><h2>What changed since we agreed on scope?</h2><p>A release can have the same number of tickets it had on Monday and still look very different by Friday. If a team removes two small tickets and adds two large ones, the count alone tells me very little.</p></div>
+<div><h2>Changes the ticket count misses</h2><p>Swap two small tickets for two large ones and the count stays flat. I’d want to know how much work we picked up.</p></div>
 <aside><ol><li><span>01</span>Reconstruct the scope</li><li><span>02</span>Check the application IDs</li><li><span>03</span>Trace linked blockers</li></ol></aside>
 </section>
-<section><h2>Where I draw the line</h2>
-<div class="steps"><article><h3>Rebuild the timeline</h3><p>I use Jira change history to identify when work entered or left a fix version. I also look for changes in story points and work that moved backward in the workflow.</p></article>
-<article><h3>Find shared work</h3><p>I compare application IDs across squads. A shared ID tells me where to look. It takes more evidence to say two changes will interfere with one another.</p></article>
-<article><h3>Explain the risk</h3><p>I want the agent to cite the issues that prompted a concern, explain what’s missing and suggest a question for the release lead.</p></article></div>
+<section><h2>Reading the Jira history</h2>
+<div class="steps"><article><h3>Rebuild the timeline</h3><p>I use Jira history to track when issues entered or left a fix version, changes in story points and work that moved backward in the workflow.</p></article>
+<article><h3>Find shared work</h3><p>I compare application IDs across squads to find teams making changes to the same application.</p></article>
+<article><h3>Explain the risk</h3><p>I want the agent to cite the relevant tickets, explain the concern and flag what the release lead still needs to confirm.</p></article></div>
 </section>
-<section><h2>An example I’d use to test it</h2>
-<p>Suppose two squads are updating the same application and one has a linked blocker. I’d expect the report to name both tickets and flag the blocker. If the link doesn’t establish that the second squad depends on the first, the report should leave that question open.</p><p>I’m moving the repeatable checks into code so the dashboard and agent can work from the same findings. The prototype uses the OpenAI Agents SDK and reads Jira through MCP.</p>
+<section><h2>A test for false positives</h2>
+<p>Two squads are updating the same application. One ticket has a linked blocker. I’d expect the agent to flag it and name both tickets. A shared application ID alone doesn’t tell me the second squad is blocked.</p><p>I’m moving the repeatable checks into code so the dashboard and the agent start with the same findings.</p>
 
 </section>
 </main>
