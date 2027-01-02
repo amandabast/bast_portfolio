@@ -54,14 +54,14 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-dec
 <div class="intro">
 <p class="label">Jira Service Management · ChatGPT workspace agent</p>
 <h1>Change <em>Evaluator</em></h1>
-<p>When a change request says “rollback plan attached,” what should happen if the reviewer can’t open the attachment?</p>
-<p>I designed Change Evaluator to check whether a Jira Service Management request gives the Change Advisory Board (CAB) enough evidence to assess a proposed change. The board makes the decision.</p>
+<p>I built Change Evaluator to check whether a Jira Service Management change request gives the Change Advisory Board (CAB) enough evidence to assess the business case, risk, impact, execution plan, controls and rollback.</p>
+<p>The CAB still decides whether to approve the change.</p>
 <a class="button" href="https://github.com/amandabast/change_evaluator_agent/blob/main/agent_instructions.md">Read my agent instructions on GitHub</a>
 </div>
 <section class="example">
-<div><h2>What can the agent actually verify?</h2>
-<p>I wanted the agent to distinguish between a gap in the request and a gap in its own access. That distinction changes what I’d ask the person submitting the change to do next.</p>
-<p>Take the rollback plan. If the only plan is in a restricted attachment, the agent needs access. If it can read the plan and the only instruction is “revert if needed,” the author needs to document the steps and how long they’ll take.</p></div>
+<div><h2>When the attachment is restricted</h2>
+<p>If I’ve attached a rollback plan and the agent can’t open it, the last thing I want is a comment asking me to write a rollback plan.</p>
+<p>I configured the agent to leave that rating unset and flag the access issue.</p></div>
 <aside><h3>Rollback plan examples</h3><ol>
 <li><span>Pass</span>Restore the previous configuration in 10 minutes, then verify service health within 5 minutes.</li>
 <li><span>Fail</span>“Revert if needed” is the entire plan.</li>
@@ -70,12 +70,12 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-dec
 </section>
 <section><h2>How I structured the review</h2>
 <div class="steps">
-<article><h3>Check the sources</h3><p>I ask the agent to record what it could review across Jira fields, comments, attachments, linked Confluence pages, Assets and approval records. If it could only read some of the material, it identifies what it missed.</p></article>
-<article><h3>Apply 13 checks</h3><p>I wrote a rubric covering business alignment, risk and impact, execution readiness, approvals and accountability, and communication. Each rating needs a citation and a rationale of 50 words or fewer.</p></article>
-<article><h3>Set the verdict</h3><p>If any check is unresolved, the verdict is “Not determined.” Otherwise, a failed check means “Needs Revision.” A request passes when every applicable check passes and any exemptions are documented.</p></article>
+<article><h3>Check the sources</h3><p>The agent records what it could read in Jira fields, comments, attachments, linked Confluence pages, Assets and approval records. It flags anything it couldn’t access.</p></article>
+<article><h3>Apply 13 checks</h3><p>The rubric covers business alignment, risk and impact, execution readiness, accountability, approvals and communication. Each rating requires a citation and a rationale of 50 words or fewer.</p></article>
+<article><h3>Determine readiness</h3><p>Any unresolved check means “Not determined.” Otherwise, a failed check means “Needs Revision.” To pass, every applicable check must pass and exemptions need documentation.</p></article>
 </div></section>
-<section><h2>Where I draw the line on AI judgment</h2>
-<p>The agent can assess whether a business justification explains the problem and the expected outcome. I give it a much narrower role when checking approvals. A comment saying “CAB will approve” can’t satisfy a required pre-CAB approval. The agent has to find that approval in the system record.</p>
+<section><h2>Checking approvals</h2>
+<p>The agent can judge whether a business case explains the problem and expected outcome. For a required pre-CAB approval, I want the actual approval record. A comment saying “CAB will approve” doesn’t count.</p>
 </section>
 </main>
 <footer><a href="./#work">← Back to selected work</a><a href="./#architecture">How I think about AI architecture →</a></footer>
