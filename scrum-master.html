@@ -59,15 +59,20 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.94rem}nav a{text-dec
 <section class="example">
 <div><h2>Walk me through your morning</h2>
 <p>I designed and led a customer enablement session around a Scrum Master’s day. I wanted people to see where they could use AI in the tools they already use, when it made sense to ask a follow-up question in chat, and what might be worth building an agent for.</p>
-<p>Here’s a fictional example of how that plays out. Your team is supposed to demo a new checkout flow on Friday. It’s Wednesday, and the ticket is still in progress. Would you bring it up at standup?</p></div>
-<aside><ol><li><span>01</span>Prep for standup</li><li><span>02</span>Follow up on a dependency</li><li><span>03</span>Take it to retro</li></ol></aside>
+<p>Let’s say your team is planning to demo a new checkout flow on Friday. Here’s how I’d walk through that example.</p></div>
+<aside><ol><li><span>01</span>Draft the work</li><li><span>02</span>Prep for standup</li><li><span>03</span>Flag delivery risks</li></ol></aside>
 </section>
 <section><h2>Where does AI fit?</h2>
 <div class="steps">
-<article><h3>What changed since yesterday?</h3><p>If I’m already in the ticket, I can use the built-in AI summary to catch up on the comments. Turns out, the team is waiting on test data.</p><p>Now I have a question that goes beyond this ticket. I’d take that to chat and ask, “What else in this sprint needs that same test data? Show me where it’s mentioned.”</p></article>
-<article><h3>Who needs to know?</h3><p>If I’m checking for the same dependencies every morning, that’s where I’d consider a custom agent. I’d give it the sprint scope and the criteria for flagging a dependency. I’d still check the source before escalating.</p><p>I’d ask the data team, “Can we get the test data by noon tomorrow?” Leadership needs to know what we can still demo on Friday if we don’t get it.</p></article>
-<article><h3>Didn’t we talk about this last sprint?</h3><p>That’s the question I’d want to dig into before retro. I’d use a deeper reasoning model to compare the last two to four sprints and pull the examples behind any pattern it finds.</p><p>Were we consistently waiting on the data team, or were we asking for test data the day before we needed it? I’d want to know that before suggesting we change anything.</p></article>
+<article><h3>Getting past the blank page</h3><p>Sometimes the hardest part of writing up the work is getting started. If I’m already in Jira, I’ll use the AI features right there to break down the checkout story into a first pass at subtasks or rewrite a rough draft.</p><p>It’s a lot easier to look at that list and say, “We’re missing a step to get test data,” than to start with a blank page.</p></article>
+<article><h3>Prepping for standup</h3><p>For standup, I can send a quick message in chat.</p><p>“What’s changed in our sprint since yesterday’s standup? Pull out anything that looks blocked and link me to the tickets.”</p><p>I might ask that every morning. I still don’t need a custom agent for it.</p></article>
+<article><h3>Flagging delivery risks</h3><p>Now, what does “at risk” mean to <em>this team</em>? Say we’ve agreed to flag a dependency if it’s tied to Friday’s demo, we need it within two working days, and the other team hasn’t confirmed a delivery date.</p><p>That’s one rule. Once we have a whole set of criteria and exceptions, how reasonable is it to expect everyone to type all of that into chat every time? That’s where I’d build a custom agent.</p></article>
 </div>
+</section>
+<section><h2>What would I do with that flag?</h2>
+<p>It’s Wednesday. We need the test data by Thursday and we’re still waiting on confirmation. I’d want the agent to show me which criteria were met and link back to the work so I can verify it.</p>
+<p>My question for the data team is pretty specific. “Can we get the test data by noon tomorrow?” If I need to update leadership, I’m going to explain what we can still demo on Friday if we don’t get it.</p>
+<p>For retro, I’d take it a step further and use a deeper reasoning model to compare the last two to four sprints. Were we consistently waiting on the data team, or were we asking for test data the day before we needed it? Those are two very different conversations.</p>
 </section>
 <section><h2>What I’d ask the following week</h2>
 <p>“When you sat down to prep for standup on Monday, what did you do differently?”</p>
